@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nails by Gabee · Norcross Nail Tech</title>
+<meta name="description" content="Nails by Gabee, Norcross nail tech. Gel-x, acrylic and press ons. Suite based. Bookings through DMs on Instagram.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8DF86">
+<link rel="icon" href="img/icon.webp" type="image/webp">
+<link rel="preload" href="img/board.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --butter:#F8DF86;--ox:#430811;--sky:#BFE4F1;--pink:#F573B2;--cream:#FFF5DA;
+  --sc-canvas:var(--butter);--sc-ink:var(--ox);--sc-ink-soft:#6E2A2F;--sc-accent:var(--ox);--sc-accent-ink:var(--butter);
+  --sc-font-display:Shrikhand,"Cooper Black",Georgia,serif;--sc-font-text:Familjen,"Avenir Next",system-ui,sans-serif;
+  --g:clamp(1.25rem,5vw,5rem);
+}
+h1,h2,h3,p,figure,blockquote,ol{margin:0;padding:0}
+body{font-size:1.08rem;line-height:1.45}
+h1,h2,.big{font-family:var(--sc-font-display);font-weight:400;line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(2.5rem,1.6rem + 4vw,5.2rem);text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:0}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:99;background:var(--ox);color:var(--butter);padding:.9rem 1.2rem}
+.skip:focus{top:1rem}
+.g-ox{background:var(--ox);color:var(--cream)}
+.g-sky{background:var(--sky)}.g-pink{background:var(--pink)}.g-cream{background:var(--cream)}.g-butter{background:var(--butter)}
+section{color:var(--ox)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 1.4rem;background:var(--ox);color:var(--butter);font-weight:650;font-size:1.08rem;text-decoration:none;transition:transform .14s var(--sc-ease-out),background-color .16s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:#6b1520}}
+
+/* 1. the board */
+.board [data-sc-stage]{background:var(--butter);overflow:clip}
+.hero{position:absolute;z-index:4;left:var(--g);right:var(--g);top:calc(1.1rem + env(safe-area-inset-top))}
+.hero h1{font-size:clamp(3.4rem,min(22.4vw,13.4svh),10rem);line-height:.88}
+.hero h1 span{display:block}
+.hero h1 .two{display:flex;align-items:center;gap:.12em}
+.spot{width:.86em;height:.86em;flex:none}
+.hero p{margin-top:.7rem;font-size:1.14rem;font-weight:550;line-height:1.3}
+.hero .btn{margin-top:.95rem}
+.win{position:absolute;inset:0;z-index:2}
+.cam{position:absolute;left:0;top:0;width:1080px;height:1440px;transform-origin:0 0;will-change:transform}
+.cam>img{width:1080px;height:1440px;max-width:none}
+.cam svg{position:absolute;inset:0;width:1080px;height:1440px;overflow:visible}
+.hole,.sq{position:absolute}
+.hole{background:var(--butter)}
+.sq{background-image:url(img/board.webp);background-size:1080px 1440px;will-change:transform}
+.sq.up{box-shadow:0 14px 30px -10px rgb(67 8 17/.55)}
+.dim path{fill:var(--ox);fill-rule:evenodd;opacity:0}
+.ink path,.ink circle{fill:none;stroke:var(--butter);stroke-width:var(--sw,5);stroke-linecap:round;stroke-dasharray:1.02;stroke-dashoffset:1.02}
+.caps{position:absolute;z-index:3;left:0;right:0;bottom:0;height:200px}
+.cap{position:absolute;left:var(--g);right:calc(var(--g) + 104px);top:1.15rem;opacity:0;visibility:hidden}
+.cap h2,.cap .big{font-size:clamp(2.1rem,9vw,3.4rem)}
+.cap p:not(.big){margin-top:.4rem;font-size:1.06rem;line-height:1.35}
+@media (min-width:900px),(min-aspect-ratio:6/5){
+  .hero{right:auto;width:44vw;top:50%;translate:0 -50%}
+  .hero h1{font-size:min(9.6vw,24svh)}
+  .hero p{font-size:clamp(1rem,1.5vw,1.45rem)}
+  .caps{right:auto;width:40vw;top:0;height:auto;bottom:0}
+  .cap{top:50%;translate:0 -50%;right:1.5rem}
+  .cap h2,.cap .big{font-size:clamp(1.7rem,4.6vw,5rem)}
+  .cap p:not(.big){font-size:clamp(1rem,1.5vw,1.4rem);max-width:24ch;margin-top:.9rem}
+}
+.board.still [data-sc-stage]{position:static;height:auto;padding:1.5rem var(--g) 3rem}
+.board.still .hero,.board.still .win,.board.still .caps,.board.still .cap{position:static;translate:none;width:auto;height:auto;opacity:1;visibility:visible}
+.board.still .cam{position:relative;width:min(100%,34rem);height:auto;margin-top:2rem}
+.board.still .cam>img{width:100%;height:auto}
+.board.still .cam>:not(img),.board.still .spot{display:none}
+.board.still .cap{margin-top:1.6rem}
+
+/* 2. what is on offer */
+.offer{padding:clamp(5rem,14vh,9rem) var(--g);overflow:clip}
+.offer h2{font-size:1.15rem;font-family:var(--sc-font-text);font-weight:600;letter-spacing:0;color:var(--butter)}
+.offer ul{list-style:none;margin:1.2rem 0 0;padding:0;max-width:62rem}
+.offer li{font-family:var(--sc-font-display);line-height:1.02;white-space:nowrap;padding:.05em .06em .12em 0;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:var(--bs) auto;background-position:50% calc(var(--sc-p,.5)*100%);width:max-content;max-width:100%}
+.offer li:nth-child(1){font-size:min(29.5vw,19rem);--bs:125%;background-image:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.34)),url(img/t-blue.webp)}
+.offer li:nth-child(2){font-size:min(23vw,14.8rem);--bs:115%;background-image:linear-gradient(rgb(255 226 140/.2),rgb(255 226 140/.2)),url(img/t-gold.webp)}
+.offer li:nth-child(3){font-size:min(17.4vw,11.2rem);--bs:130%;background-image:url(img/t-sunset.webp)}
+.offer p{margin-top:2.2rem;max-width:32ch;font-size:1.2rem}
+
+/* 3. more boards, stacked */
+.more{padding:clamp(4.5rem,12vh,8rem) var(--g) clamp(5rem,14vh,9rem)}
+.more p{margin-top:.9rem;max-width:30ch;font-size:1.15rem}
+.pile{margin-top:2.4rem;display:grid;gap:26svh}
+.pile figure{position:sticky;top:calc(10svh + var(--i)*1.1rem);width:min(100%,56svh,30rem);margin-inline:auto;background:#fff;padding:10px 10px 0;rotate:var(--r);box-shadow:0 1px 2px rgb(67 8 17/.3),0 16px 34px -16px rgb(67 8 17/.55)}
+.pile img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover}
+figcaption{padding:.7rem .1rem .8rem;font-size:1rem;font-weight:550;line-height:1.2}
+@media (min-width:900px){
+  .more{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem}
+  .more header{position:sticky;top:34vh;align-self:start}
+  .pile{margin-top:0}
+}
+
+/* 4. the year */
+.year [data-sc-stage]{display:flex;align-items:center}
+.rail{display:flex;gap:clamp(1.4rem,3.2vw,3.2rem);width:max-content;padding:0 var(--g);align-items:center}
+.rail header{width:min(74vw,27rem);flex:none}
+.rail header p{margin-top:.9rem;font-size:1.15rem;max-width:26ch}
+.mon{flex:none;width:min(74vw,48svh,25rem)}
+.mon:nth-child(even){margin-top:7svh}.mon:nth-child(odd){margin-bottom:7svh}
+.mon .big{font-size:clamp(3rem,min(18vw,11svh),7rem);margin:0 0 -.24em .1em;position:relative;z-index:1;line-height:1}
+.mon img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.mon figcaption{padding-bottom:0}
+.year.still .rail{width:auto;flex-wrap:wrap;padding-block:4rem}
+.year.still .mon{width:calc(50% - 1rem);max-width:18rem;margin:0}
+.year.still .rail header{width:100%}
+
+/* 5. captions */
+.said{padding:clamp(4.5rem,12vh,8rem) var(--g);display:grid;gap:3.6rem}
+.said blockquote{font-family:var(--sc-font-display);font-size:clamp(1.9rem,1.3rem + 2.7vw,3.6rem);line-height:1.08}
+.said figure{display:grid;gap:1.3rem}
+.said img{width:100%;height:auto}
+.said figcaption{padding:0}
+.said .s2{width:min(100%,26rem);justify-self:end}
+.said .s2 blockquote{font-size:clamp(1.7rem,1.2rem + 1.6vw,2.5rem)}
+@media (min-width:900px){.said{grid-template-columns:1.35fr 1fr;align-items:end;gap:5rem;max-width:88rem;margin:auto}.said .s2{margin-top:9rem}}
+
+/* 6. the suite */
+.suite{padding:clamp(4.5rem,12vh,8rem) var(--g);overflow:clip}
+.suite .in{display:grid;gap:2rem;max-width:80rem;margin:auto}
+.room{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:33.5rem;aspect-ratio:4/5}
+.room i{background-image:url(img/suite.webp);background-size:400% 500%;will-change:transform;margin:-.4px}
+.suite h2 span{display:block}
+.suite p{margin-top:1rem;font-size:1.2rem;max-width:30ch}
+@media (min-width:900px){.suite .in{grid-template-columns:1fr 1fr;align-items:center;gap:5rem}.suite h2{font-size:7vw}}
+
+/* 7. close */
+.close{padding:clamp(4.5rem,12vh,8rem) var(--g) calc(2rem + env(safe-area-inset-bottom))}
+.close .in{display:grid;gap:2.4rem;max-width:80rem;margin:auto}
+.close h2{color:var(--butter);font-size:clamp(3rem,1.8rem + 5.4vw,6.6rem)}
+.close ol{list-style:none;margin-top:1.6rem;display:grid;gap:1rem;font-size:1.18rem;max-width:34ch}
+.close a:not(.msg){color:var(--butter);display:inline-block;padding:.35rem 0}
+.close [lang=es]{margin-top:1.4rem;color:#F3CFC0;max-width:36ch;font-size:1.08rem}
+.squares{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:36rem}
+.squares img{width:100%;height:auto;aspect-ratio:1}
+.msg{grid-column:1/-1;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;min-height:11.5rem;padding:1.1rem 1.2rem 1.2rem;background:var(--butter);color:var(--ox);text-decoration:none;font-family:var(--sc-font-display);font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.98;transition:background-color .2s}
+.msg svg{width:2.4rem;height:2.4rem;align-self:flex-end}
+@media (hover:hover){.msg:hover{background:var(--sky)}}
+.msg:active{background:var(--sky)}
+@media (min-width:900px){.close .in{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}}
+.foot{max-width:80rem;margin:3.5rem auto 0;padding-top:1.2rem;border-top:1px solid rgb(255 245 218/.28);font-size:.95rem;color:#EBC9BB}
+
+/* the corner square: the one button, recoloured like a sample as you go */
+.tile{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;width:98px;height:98px;padding:10px;display:flex;align-items:flex-end;background:var(--tb,var(--ox));color:var(--tc,var(--butter));font-weight:650;font-size:.98rem;line-height:1.08;text-decoration:none;box-shadow:0 10px 24px -10px rgb(67 8 17/.6);transform:translateY(140%);visibility:hidden;transition:transform .32s var(--sc-ease-out),background-color .35s,color .35s,visibility 0s .32s}
+.tile.on{transform:none;visibility:visible;transition:transform .32s var(--sc-ease-out),background-color .35s,color .35s}
+.tile svg{position:absolute;right:9px;top:9px;width:20px;height:20px}
+@media (max-height:480px){.tile{width:84px;height:84px;font-size:.86rem;padding:8px}}
+@media (prefers-reduced-motion:reduce){.tile,.btn,.msg{transition:none}.pile{gap:2rem}.pile figure{position:static;rotate:none}}
+</style>
+<noscript><style>[data-sc-in],[data-sc-cue]{opacity:1!important;transform:none!important}.said a{display:inline-block;padding-block:.75rem}
+</style></noscript>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<main>
+
+<!-- 1. one real post: the little pictures fly back to their places, then each one finds its nail -->
+<section class="board" id="board" data-sc-act="pin" data-sc-span="7.6" data-tile="ox" aria-label="Nails by Gabee">
+  <div data-sc-stage>
+    <div class="hero" id="hero">
+      <h1><span>Nails by</span> <span class="two">Gabee<i class="spot" id="spot"></i></span></h1>
+      <p>Norcross Nail Tech.<br>Gel-x, Acrylic, Press ons.</p>
+      <a class="btn" href="https://ig.me/m/nailsbygabee">Message on Instagram</a>
+    </div>
+    <div class="win" id="win">
+      <div class="cam" id="cam">
+        <img src="img/board.webp" width="1080" height="1440" fetchpriority="high" alt="Two hands with long nails in sky blue, red, yellow, brown, hot pink and cream, with small pictures of sweets laid around them">
+      </div>
+    </div>
+    <div class="caps" id="caps">
+      <div class="cap"><h2>Little pictures, then the nails</h2></div>
+      <div class="cap"><p class="big">Golden flower</p><p>On the sky blue nail.</p></div>
+      <div class="cap"><p class="big">Pink, red and cream</p><p>On the hot pink nail.</p></div>
+      <div class="cap"><p class="big">Two round shells</p><p>One pink, one brown, on yellow.</p></div>
+      <div class="cap"><p class="big">Shiny amber</p><p>On the dark brown nail.</p></div>
+      <div class="cap"><p class="big">Brown drips</p><p>Down the cream nail.</p></div>
+      <div class="cap"><p class="big">All of it, on two hands</p><p>Posted January 15, 2026. <a href="https://www.instagram.com/nailsbygabee/p/DTiVI8NgMro/">See the post</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. words filled with the little pictures -->
+<section class="offer g-ox" data-sc-act="flow" data-tile="butter" aria-labelledby="offer-h">
+  <h2 id="offer-h">Book for</h2>
+  <ul><li>Gel-x</li><li>Acrylic</li><li>Press ons</li></ul>
+  <p style="color:var(--cream)">Bookings through DMs.<br><span lang="es">Citas por mensaje directo.</span></p>
+</section>
+
+<!-- 3. sticky pile -->
+<section class="more g-sky" data-sc-act="flow" data-tile="ox" aria-labelledby="more-h">
+  <header><h2 id="more-h">More from the picture pile</h2><p>Four more sets, posted with small pictures laid around the nails.</p></header>
+  <div class="pile">
+    <figure style="--i:0;--r:-1.6deg"><img src="img/b17.webp" width="760" height="854" loading="lazy" alt="Pointed nails in pale blue and sculpted silver, with small pictures of bubbles and liquid metal"><figcaption>Posted September 12, 2026</figcaption></figure>
+    <figure style="--i:1;--r:1.4deg"><img src="img/b15.webp" width="760" height="787" loading="lazy" alt="Almond nails in deep red and gold with suns and stars, with small pictures of a moon, roses and gold"><figcaption>Posted in Norcross, Georgia</figcaption></figure>
+    <figure style="--i:2;--r:-1deg"><img src="img/b28.webp" width="760" height="977" loading="lazy" alt="Pink and yellow almond nails with bows, buttons, hearts and silver rings, with small pictures of dots and a sunset blend"><figcaption>Posted August 23, 2026</figcaption></figure>
+    <figure style="--i:3;--r:1.8deg"><img src="img/b08.webp" width="760" height="934" loading="lazy" alt="Short oval nails with orange butterfly wing patterns and raised gold lines, with small pictures of a butterfly and molten gold"><figcaption>Posted November 11, 2026</figcaption></figure>
+  </div>
+</section>
+
+<!-- 4. dated rail -->
+<section class="year g-pink" id="year" data-sc-act="pan" data-sc-span="4.6" data-tile="sky" aria-labelledby="year-h">
+  <div data-sc-stage>
+    <div class="rail" data-sc-pan="0.03">
+      <header><h2 id="year-h">2026, set after set</h2><p>Seven posts, in the order they went up.</p></header>
+      <figure class="mon"><p class="big">Jan</p><img src="img/d03.webp" width="640" height="853" loading="lazy" alt="Long square nails in black, red and cream leopard print with red flowers and cherries"><figcaption>January 9</figcaption></figure>
+      <figure class="mon"><p class="big">Feb</p><img src="img/d02.webp" width="640" height="777" loading="lazy" alt="Square nails with red gingham tips, strawberries, bows and small animal faces"><figcaption>February 12</figcaption></figure>
+      <figure class="mon"><p class="big">Aug</p><img src="img/d30.webp" width="640" height="853" loading="lazy" alt="Long white tipped nails with raised pink flowers"><figcaption>August 22</figcaption></figure>
+      <figure class="mon"><p class="big">Sep</p><img src="img/d13.webp" width="640" height="853" loading="lazy" alt="Long glossy amber and brown nails with flowers"><figcaption>September 23</figcaption></figure>
+      <figure class="mon"><p class="big">Oct</p><img src="img/d11.webp" width="640" height="726" loading="lazy" alt="White nails with dripping red tips and red splatter"><figcaption>October 21</figcaption></figure>
+      <figure class="mon"><p class="big">Nov</p><img src="img/d06.webp" width="640" height="702" loading="lazy" alt="Almond nails in dark red, olive green and brown with small gold beads"><figcaption>November 12</figcaption></figure>
+      <figure class="mon"><p class="big">Dec</p><img src="img/d04.webp" width="640" height="833" loading="lazy" alt="Square white tipped nails with green leaves and red berries"><figcaption>December 10</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. two real captions -->
+<section class="g-cream" data-sc-act="flow" data-tile="pink" aria-label="From the captions">
+  <div class="said">
+    <figure><div data-sc-reveal="left" data-sc-reveal-at="0.12 0.42"><img src="img/western.webp" width="760" height="665" loading="lazy" alt="Two hands with turquoise, cow print and white flower nails"></div>
+      <blockquote>“Western Nails, perfect for this time around 🐮🤎💫 Book for Gel x or acrylic 💌”</blockquote><figcaption><a href="https://www.instagram.com/nailsbygabee/reel/DcyTh6oxpYa/">From this reel</a></figcaption></figure>
+    <figure class="s2" data-sc-in><img src="img/chilly.webp" width="560" height="432" loading="lazy" alt="Soft pink almond nails, and a thumb with a dark flower painted on a white tip">
+      <blockquote>“I’m so ready for the chilly weather ☕️”</blockquote><figcaption><a href="https://www.instagram.com/nailsbygabee/reel/DdFMvLBSRVA/">From this reel</a></figcaption></figure>
+  </div>
+</section>
+
+<!-- 6. the room, put together from squares -->
+<section class="suite g-butter" id="suite" data-sc-act="flow" data-tile="ox" aria-labelledby="suite-h">
+  <div class="in">
+    <div class="room" id="room" role="img" aria-label="A bright room with a white nail table, color samples on a stand and a big window onto trees"></div>
+    <div><h2 id="suite-h"><span>Suite based</span> <span>Norcross</span> <span lang="es">Español</span></h2>
+    <p lang="es">Uñas en Norcross. Puedes escribir en español.</p></div>
+  </div>
+</section>
+
+<!-- 7. close -->
+<section class="close g-ox" id="book" data-sc-act="flow" data-tile="none" aria-labelledby="book-h">
+  <div class="in">
+    <div data-sc-in>
+      <h2 id="book-h">Bookings through DMs</h2>
+      <ol><li>Please read all policies before booking. They are in the Policies highlight on <a href="https://www.instagram.com/nailsbygabee/">@nailsbygabee</a>.</li><li>Then send a message to book.</li></ol>
+      <p lang="es">Por favor lee todas las políticas antes de reservar. Las citas son por mensaje directo.</p>
+    </div>
+    <div class="squares">
+      <img src="img/c10.webp" width="420" height="420" loading="lazy" alt="Square nails with stars, stripes and colored gems">
+      <img src="img/c18.webp" width="420" height="420" loading="lazy" alt="Pink plaid and brown nails with a tiny sculpted cat">
+      <a class="msg" id="msg" href="https://ig.me/m/nailsbygabee"><span>Message on Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img src="img/c36.webp" width="420" height="420" loading="lazy" alt="Pink nails with raised flowers, shell ridges and gold stars">
+      <img src="img/c24.webp" width="420" height="420" loading="lazy" alt="Purple and silver oval nails with stars and dots">
+    </div>
+  </div>
+  <footer class="foot"><p>Preview made by Peachtree Sites from public Instagram posts. Not the official site of Nails by Gabee.</p></footer>
+</section>
+</main>
+<a class="tile" id="tile" href="https://ig.me/m/nailsbygabee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>Message on Instagram</a>
+
+<script src="scrollcraft.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var board = $('board'), year = $('year'), cam = $('cam'), win = $('win'), hero = $('hero'), room = $('room');
+  var stage = board.querySelector('[data-sc-stage]');
+  var caps = [].slice.call(document.querySelectorAll('.cap'));
+  var clamp = function (t) { return t < 0 ? 0 : t > 1 ? 1 : t; };
+  var ease = function (t) { t = clamp(t); return t * t * (3 - 2 * t); };
+  var mix = function (a, b, t) { return a + (b - a) * t; };
+
+  // room tiles, 4 by 5
+  var bits = [];
+  for (var r = 0; r < 20; r++) {
+    var c = r % 4, w = Math.floor(r / 4), el = document.createElement('i');
+    el.style.backgroundPosition = (c * 100 / 3) + '% ' + (w * 25) + '%';
+    room.appendChild(el);
+    bits.push({ el: el, x: (c - 1.5) * 46 + ((r * 37) % 60 - 30), y: 90 + (r * 53) % 150, a: (r * 29) % 50 - 25, d: ((r * 7) % 20) / 20 });
+  }
+
+  if (reduce) {
+    [board, year].forEach(function (s) { s.setAttribute('data-sc-act', 'flow'); s.removeAttribute('data-sc-span'); s.classList.add('still'); });
+  }
+
+  // Where each little picture sits in the post, and where it waits in the hero.
+  // u, v, s are measured on the photo card: position of the centre and size over card width.
+  var SQ = [
+    { x: 141, y: 221, w: 175, u: .03, v: .13, s: .30, a: -7 },
+    { x: 52, y: 530, w: 150, u: -.03, v: .50, s: .21, a: 6 },
+    { x: 271, y: 1132, w: 153, u: .12, v: .86, s: .27, a: 5 },
+    { x: 885, y: 1037, w: 162, u: .94, v: .84, s: .30, a: 6 },
+    { x: 836, y: 1169, w: 133, u: .56, v: 1.0, s: .22, a: -5 },
+    { x: 871, y: 711, w: 162, u: 1.0, v: .46, s: .29, a: -6 },
+    { x: 908, y: 208, w: 126, spot: 1, a: 8 }
+  ];
+  // Stops: focus box in photo pixels, the pictures it lifts, nail outline, line and ring.
+  var STOPS = [
+    { all: 1 },
+    { box: [130, 205, 565, 640], sq: [0], nail: [[470,232],[528,245],[548,290],[500,400],[495,455],[375,628],[266,570],[338,440],[342,385],[392,318],[425,262]], line: 'M318 300C332 304 340 318 346 336', ring: [425, 396, 92] },
+    { box: [250, 870, 665, 1290], sq: [2], nail: [[380,900],[440,885],[492,905],[520,985],[645,1210],[546,1274],[380,985]], line: 'M426 1200C446 1192 452 1172 458 1156', ring: [496, 1112, 56] },
+    { box: [555, 895, 1065, 1315], sq: [3, 4], nail: [[566,950],[590,922],[645,910],[692,935],[708,985],[824,1246],[724,1297],[640,1200],[640,1140],[588,1045]], line: 'M883 1092C830 1062 770 1010 704 1000M834 1232C812 1236 790 1220 768 1204', ring: [641, 996, 60], ring2: [702, 1182, 63] },
+    { box: [640, 690, 1055, 1090], sq: [5], nail: [[660,755],[680,712],[735,704],[785,730],[800,825],[828,880],[830,935],[876,1044],[768,1080],[722,945],[690,890]], line: 'M869 800C852 806 838 820 826 838', ring: [760, 888, 74] },
+    { box: [780, 195, 1080, 650], sq: [6], nail: [[940,395],[985,348],[1040,344],[1079,372],[1074,440],[1048,472],[865,642],[794,574]], line: 'M972 336C974 344 978 350 984 356', ring: [1010, 418, 66] },
+    { all: 1 }
+  ];
+  var FROM = .2, EACH = .118;            // tour timing, in act progress
+  var CAPW = [.13, .29];
+
+  if (!reduce) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = function (cls) { var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 1080 1440'); s.setAttribute('aria-hidden', 'true'); cam.appendChild(s); return s; };
+    var put = function (s, tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); s.appendChild(e); return e; };
+    var smoothPath = function (P) {
+      var n = P.length, d = 'M' + P[0];
+      for (var i = 0; i < n; i++) {
+        var a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], e = P[(i + 2) % n], k = .07;
+        d += 'C' + [b[0] + (c[0] - a[0]) * k, b[1] + (c[1] - a[1]) * k, c[0] - (e[0] - b[0]) * k, c[1] - (e[1] - b[1]) * k, c[0], c[1]].map(Math.round);
+      }
+      return d + 'Z';
+    };
+    SQ.forEach(function (q) {
+      q.hole = document.createElement('div'); q.hole.className = 'hole';
+      q.hole.style.cssText = 'left:' + (q.x - 1) + 'px;top:' + (q.y - 1) + 'px;width:' + (q.w + 2) + 'px;height:' + (q.w + 2) + 'px';
+      cam.appendChild(q.hole);
+    });
+    var dim = svg('dim');
+    SQ.forEach(function (q) {
+      q.el = document.createElement('div'); q.el.className = 'sq up'; q.el.setAttribute('aria-hidden', 'true');
+      q.el.style.cssText = 'left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.w + 'px;height:' + q.w + 'px;background-position:-' + q.x + 'px -' + q.y + 'px';
+      cam.appendChild(q.el);
+    });
+    var ink = svg('ink');
+    STOPS.forEach(function (s) {
+      if (s.all) return;
+      s.dim = put(dim, 'path', { d: 'M-20-20H1100V1460H-20Z' + smoothPath(s.nail) });
+      s.draw = [put(ink, 'path', { d: s.line, pathLength: 1 }), put(ink, 'circle', { cx: s.ring[0], cy: s.ring[1], r: s.ring[2], pathLength: 1, transform: 'rotate(-90 ' + s.ring[0] + ' ' + s.ring[1] + ')' })];
+      if (s.ring2) s.draw.push(put(ink, 'circle', { cx: s.ring2[0], cy: s.ring2[1], r: s.ring2[2], pathLength: 1 }));
+    });
+  }
+
+  ScrollCraft.mount(document.body);
+
+  /* ---- board geometry ---- */
+  var G = {};
+  function measure() {
+    var W = stage.clientWidth, H = stage.clientHeight, wide = W >= 900 || W / H > 1.2;
+    hero.style.transform = 'none';
+    var hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect(), sp = $('spot').getBoundingClientRect();
+    var card, frame;
+    if (wide) {
+      frame = [W * .4, 0, W, H];
+      var ch = Math.min(H * .84, W * .5 / .75 * .8);
+      card = { w: ch * .75, x: 0, y: (H - ch) / 2 };
+      card.x = W * .75 - card.w / 2;
+    } else {
+      frame = [0, 0, W, H - 200];
+      var top = hr.bottom - sr.top + W * .085;
+      card = { y: top, w: Math.max(Math.min(W * .74, (H - top - 26) * .75), W * .56) };
+      card.x = (W - card.w) / 2;
+    }
+    var fw = frame[2] - frame[0], fh = frame[3] - frame[1], pad = wide ? .92 : .97;
+    var views = STOPS.map(function (s) {
+      var k, x, y;
+      if (s.all) {
+        k = Math.min(fw / 1080, fh / 1440) * (s === STOPS[0] || wide ? pad : pad);
+        return { s: k, x: frame[0] + (fw - 1080 * k) / 2, y: frame[1] + (fh - 1440 * k) / 2 };
+      }
+      var b = s.box;
+      k = Math.min(fw / (b[2] - b[0]), fh / (b[3] - b[1]), wide ? 1.5 : 1.3);
+      k = Math.max(k, fw / 1080, fh / 1440);
+      x = frame[0] + fw / 2 - (b[0] + b[2]) / 2 * k; y = frame[1] + fh / 2 - (b[1] + b[3]) / 2 * k;
+      x = Math.min(frame[0], Math.max(frame[2] - 1080 * k, x));
+      y = Math.min(frame[1], Math.max(frame[3] - 1440 * k, y));
+      return { s: k, x: x, y: y };
+    });
+    G = { W: W, H: H, wide: wide, frame: frame, card: card, views: views,
+      spot: { x: sp.left - sr.left + sp.width / 2, y: sp.top - sr.top + sp.height / 2, w: sp.width } };
+  }
+  function draw(p) {
+    var g = G, V = g.views, c0 = { s: g.card.w / 1080, x: g.card.x, y: g.card.y };
+    var land = ease((p - .03) / .13), v, i;
+    var t = (p - FROM) / EACH, k = Math.min(V.length - 1, Math.max(0, Math.floor(t) + 1));
+    if (p < FROM) { v = { s: mix(c0.s, V[0].s, land), x: mix(c0.x, V[0].x, land), y: mix(c0.y, V[0].y, land) }; k = 0; }
+    else {
+      var a = V[k - 1], b = V[k], m = ease((t - (k - 1)) / .42);
+      // zoom about a moving point so the pan does not swim
+      v = { s: mix(a.s, b.s, m), x: mix(a.x, b.x, m), y: mix(a.y, b.y, m) };
+    }
+    cam.style.transform = 'translate3d(' + v.x.toFixed(2) + 'px,' + v.y.toFixed(2) + 'px,0) scale(' + v.s.toFixed(5) + ')';
+    cam.style.setProperty('--sw', (3.2 / v.s).toFixed(2));
+    var f = g.frame, q = ease((p - .1) / .08);
+    win.style.clipPath = 'inset(' + (f[1] * q) + 'px ' + ((g.W - f[2]) * q) + 'px ' + ((g.H - f[3]) * q) + 'px ' + (f[0] * q) + 'px)';
+    var gone = ease((p - .02) / .08);
+    hero.style.transform = g.wide ? 'translate3d(' + (-g.W * .5 * gone) + 'px,0,0)' : 'translate3d(0,' + (-g.H * .55 * gone) + 'px,0)';
+    hero.style.opacity = 1 - gone; hero.style.visibility = gone > .98 ? 'hidden' : 'visible';
+    // how lit is each stop
+    var lit = STOPS.map(function (s, j) {
+      if (s.all) return 0;
+      var u = t - (j - 1);                       // 0..1 while on this stop
+      return clamp((u - .3) / .25) * clamp((1.06 - u) / .12);
+    });
+    for (i = 0; i < SQ.length; i++) {
+      var z = SQ[i], e = ease((p - .03 - i * .009) / .1), up = 0, sc, X, Y, ro;
+      STOPS.forEach(function (s, j) { if (s.sq && s.sq.indexOf(i) > -1) up = lit[j]; });
+      var cx = z.x + z.w / 2, cy = z.y + z.w / 2, hx, hy, hw;
+      if (z.spot) { hx = g.spot.x; hy = g.spot.y; hw = g.spot.w; }
+      else { hx = g.card.x + z.u * g.card.w; hy = g.card.y + z.v * g.card.w * 4 / 3; hw = z.s * g.card.w; }
+      hx = Math.min(g.W - hw * .42, Math.max(hw * .42, hx));
+      // hero spot is fixed on screen, so convert with the live camera
+      X = mix((hx - v.x) / v.s - cx, 0, e); Y = mix((hy - v.y) / v.s - cy, 0, e);
+      sc = mix(hw / (z.w * v.s), 1, e) * (1 + .1 * up); ro = z.a * (1 - e) - up * 2;
+      z.el.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px) rotate(' + ro.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      z.el.classList.toggle('up', e < .98 || up > .02);
+      z.el.style.visibility = e >= 1 && up < .002 ? 'hidden' : 'visible';
+      z.hole.style.visibility = e >= 1 ? 'hidden' : 'visible';
+    }
+    STOPS.forEach(function (s, j) {
+      if (s.all) return;
+      s.dim.style.opacity = (lit[j] * .5).toFixed(3);
+      var u = t - (j - 1), out = clamp((1.06 - u) / .12);
+      s.draw[0].style.strokeDashoffset = (1.02 * (1 - ease((u - .4) / .16))).toFixed(3);
+      s.draw[1].style.strokeDashoffset = (1.02 * (1 - ease((u - .52) / .2))).toFixed(3);
+      if (s.draw[2]) s.draw[2].style.strokeDashoffset = (1.02 * (1 - ease((u - .56) / .2))).toFixed(3);
+      s.draw.forEach(function (d) { d.style.opacity = u > .38 ? out : 0; });
+    });
+    caps.forEach(function (c, j) {
+      var a = j === 0 ? CAPW[0] : FROM + (j - 1) * EACH + EACH * .2, b = j === 0 ? CAPW[1] - .05 : j === caps.length - 1 ? 2 : FROM + j * EACH + EACH * .12;
+      var o = clamp((p - a) / .022) * clamp((b - p) / .022);
+      c.style.opacity = o.toFixed(3); c.style.visibility = o > .01 ? 'visible' : 'hidden';
+      c.style.transform = 'translateY(' + ((1 - clamp((p - a) / .022)) * 16).toFixed(1) + 'px)';
+    });
+  }
+  function drawRoom() {
+    var b = room.getBoundingClientRect(), H = innerHeight;
+    if (b.top > H * 1.4 || b.bottom < -H * .4) return;
+    var p = clamp((H - b.top) / (Math.min(b.height, H) * .95 + H * .06));
+    bits.forEach(function (q) {
+      var e = 1 - ease((p - .1 - q.d * .42) / .46);
+      q.el.style.transform = e ? 'translate(' + (q.x * e).toFixed(1) + 'px,' + (q.y * e).toFixed(1) + 'px) rotate(' + (q.a * e).toFixed(1) + 'deg) scale(' + (1 - .35 * e).toFixed(3) + ')' : 'none';
+    });
+  }
+  function prog() { var r = board.getBoundingClientRect(); return clamp(-r.top / Math.max(r.height - stage.clientHeight, 1)); }
+
+  if (!reduce) {
+    var cur = prog(), seen = -1;
+    measure(); draw(cur);
+    document.fonts.ready.then(function () { measure(); draw(cur); });
+    var tm; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { measure(); seen = -1; }, 60); });
+    (function tick() {
+      var want = prog(), d = want - cur;
+      cur = Math.abs(d) < .0004 ? want : cur + d * .22;
+      if (cur !== seen) { seen = cur; draw(cur); }
+      drawRoom();
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  /* ---- corner square ---- */
+  var tile = $('tile'), COL = { ox: ['#430811', '#F8DF86'], butter: ['#F8DF86', '#430811'], sky: ['#BFE4F1', '#430811'], pink: ['#F573B2', '#430811'] };
+  var secs = [].slice.call(document.querySelectorAll('[data-tile]'));
+  function setTile() {
+    var line = innerHeight - 70, now = 'ox';
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) now = s.getAttribute('data-tile'); });
+    var past = reduce ? hero.getBoundingClientRect().bottom < 0 : board.getBoundingClientRect().top < -innerHeight * .75;
+    tile.classList.toggle('on', past && now !== 'none');
+    if (COL[now]) { tile.style.setProperty('--tb', COL[now][0]); tile.style.setProperty('--tc', COL[now][1]); }
+  }
+  addEventListener('scroll', setTile, { passive: true }); addEventListener('resize', setTile); setTile();
+})();
+</script>
+</body>
+</html>

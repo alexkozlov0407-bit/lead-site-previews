@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cherry Fairy Nails, Gel-X nails in Gainesville</title>
+<meta name="description" content="Cherry Fairy Nails. Nail artist, Gel-X nails. Gainesville, home based. DM to book.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffe1e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 13C17 7 20 4 26 3' fill='none' stroke='%2323583a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='21' r='9.5' fill='%23b80f2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face{font-family:"Elsie Swash";src:url(fonts/elsie-swash-caps-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Afacad;src:url(fonts/afacad-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --blush:#ffe1e8; --petal:#ffc6d2; --cherry:#b80f2e; --deep:#990b25; --wine:#4d0a1a; --leaf:#23583a; --night:#143d29; --towel:#e0a0a9;
+  --sc-canvas:#ffe1e8; --sc-ink:#4d0a1a; --sc-ink-soft:#6c2233; --sc-accent:#b80f2e; --sc-accent-ink:#fff;
+  --sc-font-display:"Elsie Swash",serif; --sc-font-text:Afacad,"Avenir Next",system-ui,sans-serif;
+  --gut:clamp(1.25rem,4.5vw,4.5rem);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blush);color:var(--wine);font-family:var(--sc-font-text);font-size:1.25rem;line-height:1.35;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+img{display:block}
+h1,h2,.big{font-family:var(--sc-font-display);font-weight:900;letter-spacing:-.012em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.4vw,4.75rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:4px;border-radius:8px}
+.on-dark :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:50;background:var(--wine);color:#fff;padding:.8rem 1.2rem;border-radius:999px}
+.skip:focus{top:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.4rem;padding:.55rem 1.6rem .65rem;border-radius:999px;background:var(--cherry);color:#fff;font-weight:600;font-size:1.25rem;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background .2s,scale .16s}
+.btn:hover{background:var(--deep)}
+.btn:active{scale:.97}
+
+/* ---- growing part: hero + vine share one stem ---- */
+#grow{position:relative}
+#stem{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+#stem path,.pairstem path{fill:none;stroke:var(--leaf);stroke-linecap:round}
+.leaf{fill:var(--leaf)!important;stroke:none!important}
+
+.hero{position:relative;min-height:100svh;padding:clamp(1.1rem,3svh,2.2rem) var(--gut) clamp(1.4rem,3.5svh,2.6rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem}
+.hero h1{position:relative;z-index:3;color:var(--cherry);font-size:min(27.5vw,15svh);line-height:.86;padding-top:.06em}
+.hero h1 span{display:block}
+.hero h1 .y{display:inline-block;position:relative}
+.hero h1 .y i{position:absolute;left:33%;bottom:-.085em;width:1px;height:1px}
+.wings{position:relative;z-index:2;width:min(100vw,62svh);aspect-ratio:600/345;margin-inline:auto;left:50%;translate:-50% 0;margin-left:0;perspective:900px;flex:none}
+.wings::after{content:"";position:absolute;left:50%;top:22%;bottom:3%;width:6px;translate:-50% 0;border-radius:6px;background:var(--leaf)}
+.wing{position:absolute;top:0;width:50%;height:100%;transform:rotateY(calc(var(--s)*var(--fold,14deg)))}
+.wing.l{left:0;transform-origin:100% 50%;--s:1}
+.wing.r{right:0;transform-origin:0 50%;--s:-1}
+.wing svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(184,15,46,.28))}
+.wing .rim{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+.wing .sheen{fill:url(#sheen);mix-blend-mode:screen}
+.live .wing svg{animation:beat 1.7s cubic-bezier(.3,.7,.3,1) both}
+.wing.l svg{transform-origin:100% 50%;--k:1}.wing.r svg{transform-origin:0 50%;--k:-1}
+@keyframes beat{0%{transform:rotateY(calc(var(--k)*84deg));opacity:0}18%{opacity:1}45%{transform:rotateY(calc(var(--k)*-6deg))}68%{transform:rotateY(calc(var(--k)*34deg))}100%{transform:none;opacity:1}}
+.hero .say{position:relative;z-index:3;display:grid;gap:1rem;justify-items:start;max-width:80vw}
+.hero .say p{font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.2;font-weight:500}
+
+.vine{position:relative;padding:12vh 0 7vh}
+.vine h2{position:relative;z-index:3;color:var(--cherry);margin:0 var(--gut);max-width:7em}
+.cherry{position:relative;z-index:3;width:min(76vw,56svh);margin-top:13.5rem}
+.cherry.r{margin-left:auto;margin-right:3vw}
+.cherry.l{margin-left:3vw}
+.vine .cherry:first-of-type{margin-top:12.5rem}
+.fruit{position:relative;aspect-ratio:1;transform-origin:50% 8%;transform:scale(var(--g,1))}
+.body{position:absolute;inset:0;clip-path:url(#cherryclip);background:var(--petal)}
+.body img{width:100%;height:100%;object-fit:cover}
+.skin{position:absolute;inset:0;--h:120;-webkit-mask-image:radial-gradient(circle at 36% 40%,transparent calc(var(--h)*1%),#000 calc(var(--h)*1% + 1.2%));mask-image:radial-gradient(circle at 36% 40%,transparent calc(var(--h)*1%),#000 calc(var(--h)*1% + 1.2%))}
+.skin i{position:absolute;inset:0}
+.skin .g{background:radial-gradient(circle at 34% 30%,#c9d98a 0,#8fae4c 38%,#5f8433 100%)}
+.skin .b{background:radial-gradient(circle at 34% 30%,#ffd9c9 0,#f58d92 40%,#d9566d 100%);opacity:var(--b,1)}
+.skin .c{background:radial-gradient(circle at 34% 30%,#ff8a96 0,#dd2744 24%,#b80f2e 58%,#74081d 100%);opacity:var(--c,1)}
+.gloss{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.gloss .edge{fill:none;stroke:var(--cherry);stroke-width:2.6;opacity:var(--c,1)}
+.gloss .shine{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;opacity:.82}
+.cherry figcaption{padding:.7rem .4rem 0;font-size:1.35rem;line-height:1.15;font-weight:500;text-align:center;opacity:var(--cap,1)}
+
+/* ---- the pair ---- */
+.pair{position:relative}
+.pairstage{height:100svh;overflow:hidden}
+.pairstem{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pairbox{position:absolute;--w:min(94vw,calc(64svh*.926));width:var(--w);height:calc(var(--w)*1.0796);left:calc(50% - var(--w)/2);bottom:clamp(9rem,20svh,11rem);border-radius:26px;overflow:hidden}
+.pairbox img{width:100%;height:100%}
+.pairskins{position:absolute;inset:0}
+.pairskins .fruit{position:absolute;aspect-ratio:auto}
+.pair .say{position:absolute;inset-inline:var(--gut);bottom:4.6rem;text-align:center;height:clamp(4.2rem,12svh,6rem);display:grid;place-items:center}
+.pair .say p{grid-area:1/1;font-size:clamp(1.75rem,3.4vw,2.6rem);color:var(--cherry)}
+
+/* ---- look closer ---- */
+.close-up{position:relative;background:var(--night);color:var(--petal);padding:clamp(4.5rem,14vh,9rem) var(--gut)}
+.close-up h2{font-size:1.35rem;font-family:var(--sc-font-text);font-weight:500;letter-spacing:0;margin-bottom:1.6rem;color:#ffe1e8}
+.list{font-size:min(10.2vw,3.4rem);line-height:1.24;display:flex;flex-wrap:wrap;gap:0 .45em}
+.list>b{font-weight:inherit;white-space:nowrap}
+.list span{opacity:var(--o,1)}
+.list img{display:inline-block;width:1.86em;height:1.03em;object-fit:cover;vertical-align:-.23em;margin:.05em .12em;clip-path:inset(0 var(--x,0%) round 1em)}
+
+/* ---- pink towel ---- */
+.towel{background:var(--towel);color:var(--wine)}
+.towelstage{display:flex;flex-direction:column;justify-content:space-between}
+.towel .txt{padding:clamp(1.1rem,4.5svh,3rem) var(--gut) 0}
+.towel h2{font-size:clamp(2rem,min(12.4vw,6.4svh),4.6rem)}
+.towel .tags{display:grid;margin-top:.7rem;min-height:2.7em}
+.towel .tags p{grid-area:1/1;font-weight:500;font-size:min(1.5rem,5.6vw);line-height:1.2}
+.stack{position:relative;width:100%;height:min(66svh,145vw);flex:none}
+.stack figure{position:absolute;inset:0}
+.stack img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+
+/* ---- DM close ---- */
+.dm{position:relative;background:var(--deep);color:#fff;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(3.5rem,10svh,7rem) var(--gut) 1.6rem}
+.thread{display:grid;gap:.75rem;width:100%;max-width:62rem;margin-inline:auto}
+.bub{justify-self:start;background:var(--blush);color:var(--deep);border-radius:1.05em;border-bottom-left-radius:.22em;padding:.36em .62em .46em;font-size:clamp(2.1rem,min(10vw,7.4svh),5rem);line-height:1;max-width:100%;transform-origin:0 100%}
+.reply{justify-self:end;display:grid;justify-items:end;gap:.9rem;margin-top:1.4rem;transform-origin:100% 100%}
+.reply .btn{background:#fff;color:var(--deep);border-bottom-right-radius:.4rem;min-height:4rem;font-size:1.4rem;padding-inline:1.7rem}
+.reply .btn:hover{background:var(--petal)}
+.reply .plain{padding:.6rem .2rem;text-underline-offset:.25em}
+.live .bub,.live .reply{scale:.6;opacity:0;transition:scale .5s cubic-bezier(.3,1.35,.5,1),opacity .25s;transition-delay:calc(var(--i)*130ms)}
+.live .thread.on .bub,.live .thread.on .reply{scale:1;opacity:1}
+footer{max-width:62rem;width:100%;margin:3rem auto 0;font-size:1rem;line-height:1.4;color:#ffd9e1}
+
+/* ---- the riding button ---- */
+.ride{position:fixed;z-index:20;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));translate:-50% 0;box-shadow:0 8px 24px rgba(77,10,26,.3);background:#fff;color:var(--wine);padding-left:1.05rem;min-height:3.1rem;font-size:1.15rem;transition:opacity .25s,transform .3s,visibility .3s}
+.ride:hover{background:#fff}
+.ride svg{width:1.6rem;height:1.6rem;flex:none}
+.ride[data-off]{opacity:0;transform:translateY(1.2rem);visibility:hidden}
+
+@media (min-width:700px),(min-aspect-ratio:1/1){
+  .hero h1{font-size:min(10.3vw,27svh);white-space:nowrap;text-align:center;line-height:1}
+  .hero h1 span{display:inline}
+  .hero h1 .y{display:inline-block}
+  .wings{width:min(60vw,98svh)}
+  .hero .say{position:absolute;left:var(--gut);bottom:clamp(1.4rem,5svh,3.2rem);max-width:19rem}
+}
+@media (min-width:700px){
+  .list{font-size:clamp(2.6rem,5.7vw,6rem)}
+  .vine h2{margin-left:var(--gut)}
+  .cherry{width:min(38vw,66svh,34rem);margin-top:-6vw}
+  .vine .cherry:first-of-type{margin-top:4rem}
+  .cherry.r{margin-right:7vw}.cherry.l{margin-left:7vw}
+}
+@media (min-width:700px) and (max-aspect-ratio:1/1){
+  .wings{width:92vw}
+  .hero .say{position:relative;left:auto;bottom:auto;max-width:24rem}
+}
+@media (min-aspect-ratio:1/1){
+  .hero{justify-content:flex-start}
+  .towelstage{flex-direction:row;align-items:stretch}
+  .towel .txt{flex:1;align-self:center;padding:var(--gut)}
+  .towel .tags p{font-size:clamp(1.2rem,1.9vw,1.7rem);max-width:16em}
+  .stack{width:min(56vw,calc(100svh*1.12));height:100%}
+}
+@media (min-aspect-ratio:1/1) and (max-height:500px){
+  .hero .say{max-width:14rem;gap:.6rem}.hero .say p{font-size:1.1rem}
+  .hero .btn{min-height:2.9rem;font-size:1.05rem;padding-inline:1.1rem}
+  .wings{width:min(46vw,98svh);margin-top:.4rem}
+  .pairbox{--w:calc(60svh*.926);bottom:6.9rem}
+  .pair .say{height:2.4rem;bottom:4.2rem}.pair .say p{font-size:1.45rem}
+}
+.still .pairstage{position:relative;height:auto;padding:3rem 0}
+.still .pairbox{position:relative;bottom:auto}
+.still .pair .say{position:static;height:auto;margin-top:1.4rem}
+.still .pair .say p:first-child,.still .pairskins,.still .pairstem{display:none}
+.still .towelstage{display:block;padding-bottom:3rem}
+.still .stack{width:100%;height:auto;max-height:none;aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem;padding:1rem var(--gut)}
+.still .stack figure{position:static;aspect-ratio:4/5}
+.still .tags{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the nails</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cherryclip" clipPathUnits="objectBoundingBox"><path d="M.5 .085C.6 -.02 .99 -.01 1 .43C1.01 .78 .77 1 .5 1C.23 1 -.01 .78 0 .43C.01 -.01 .4 -.02 .5 .085Z"/></clipPath>
+    <path id="up" d="M300 176C300 78 246 3 112 4C28 5 2 62 7 124C13 194 92 230 172 220C228 213 272 200 300 184Z"/>
+    <path id="low" d="M300 196C252 206 186 226 124 234C70 242 58 288 94 317C140 352 216 336 256 286C279 257 296 226 300 202Z"/>
+    <clipPath id="cul"><use href="#up"/></clipPath>
+    <clipPath id="cll"><use href="#low"/></clipPath>
+    <clipPath id="cur"><use href="#up" transform="matrix(-1 0 0 1 300 0)"/></clipPath>
+    <clipPath id="clr"><use href="#low" transform="matrix(-1 0 0 1 300 0)"/></clipPath>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9fc0" stop-opacity=".5"/><stop offset=".35" stop-color="#ff9fc0" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<main id="main">
+<div id="grow">
+  <svg id="stem" aria-hidden="true"></svg>
+
+  <section class="hero" data-sc-act="flow" id="hero">
+    <h1><span>Cherry </span><span>Fair<span class="y">y<i id="tail"></i></span> </span><span>Nails</span></h1>
+    <div class="wings" role="img" aria-label="Four close photos of finished nail sets, cut to the shape of two fairy wings: pink and silver sets above, pink and green sets below.">
+      <div class="wing l"><svg viewBox="0 0 300 345">
+        <g clip-path="url(#cll)"><image href="img/wing-ll.webp" x="62" y="190" width="238" height="163" preserveAspectRatio="xMidYMid slice"/></g><use class="rim" href="#low"/>
+        <g clip-path="url(#cul)"><image href="img/wing-ul.webp" x="0" y="-22" width="300" height="256" preserveAspectRatio="xMidYMid slice"/><use class="sheen" href="#up"/></g><use class="rim" href="#up"/>
+      </svg></div>
+      <div class="wing r"><svg viewBox="0 0 300 345">
+        <g clip-path="url(#clr)"><image href="img/wing-lr.webp" x="0" y="180" width="238" height="181" preserveAspectRatio="xMidYMid slice"/></g><use class="rim" href="#low" transform="matrix(-1 0 0 1 300 0)"/>
+        <g clip-path="url(#cur)"><image href="img/wing-ur.webp" x="0" y="-4" width="318" height="236" preserveAspectRatio="xMidYMid slice"/></g><use class="rim" href="#up" transform="matrix(-1 0 0 1 300 0)"/>
+      </svg></div>
+    </div>
+    <div class="say">
+      <p>Gel-X nails.<br>Gainesville, home based.</p>
+      <a class="btn" href="https://ig.me/m/cherryfairynails">Message on Instagram</a>
+    </div>
+  </section>
+
+  <section class="vine" data-sc-act="flow" aria-labelledby="vine-h" id="vine">
+    <h2 id="vine-h">Every cherry opens on a real set.</h2>
+    <figure class="cherry r"><div class="fruit"><div class="body"><img src="img/cherry-16.webp" width="680" height="680" alt="Square nails with pink and red citrus slices, a green swirl, and black nails with a silver star and a silver heart" loading="lazy"><div class="skin"><i class="g"></i><i class="b"></i><i class="c"></i></div></div></div><figcaption>Pink citrus slices</figcaption></figure>
+    <figure class="cherry l"><div class="fruit"><div class="body"><img src="img/cherry-12.webp" width="680" height="680" alt="Almond nails in blue and pale yellow, some with small painted blue eyes, one with a blue flower" loading="lazy"><div class="skin"><i class="g"></i><i class="b"></i><i class="c"></i></div></div></div><figcaption>Little blue eyes</figcaption></figure>
+    <figure class="cherry r"><div class="fruit"><div class="body"><img src="img/cherry-13.webp" width="680" height="680" alt="Pink almond nails with raised white flowers and green tips" loading="lazy"><div class="skin"><i class="g"></i><i class="b"></i><i class="c"></i></div></div></div><figcaption>White flowers, green tips</figcaption></figure>
+    <figure class="cherry l"><div class="fruit"><div class="body"><img src="img/cherry-21.webp" width="680" height="680" alt="Pointed pink nails with shiny pink tips and rows of small pearls" loading="lazy"><div class="skin"><i class="g"></i><i class="b"></i><i class="c"></i></div></div></div><figcaption>Pearls along the tips</figcaption></figure>
+    <figure class="cherry r"><div class="fruit"><div class="body"><img src="img/cherry-26.webp" width="680" height="680" alt="Long square nails with white tips and small red lip prints" loading="lazy"><div class="skin"><i class="g"></i><i class="b"></i><i class="c"></i></div></div></div><figcaption>Red lips on white tips</figcaption></figure>
+  </section>
+</div>
+
+<section class="pair" data-sc-act="pin" data-sc-span="3.4" id="pair" aria-label="One set, two hands">
+  <div class="pairstage" data-sc-stage>
+    <svg class="pairstem" aria-hidden="true"><path id="ps0" stroke-width="5"/><path id="ps1" stroke-width="4"/><path id="ps2" stroke-width="4"/><path id="pl" class="leaf"/></svg>
+    <div class="pairbox"><img id="pairimg" src="img/pair-30.webp" width="960" height="1036" loading="lazy" alt="Two hands on a patterned cloth. One hand has red and white nails with a bow, stars and a small white bunny. The other has black and white nails with bows and a heart."></div>
+    <div class="pairskins" aria-hidden="true"></div>
+    <div class="say"><p class="big" id="pt1">Then a pair.</p><p class="big" id="pt2">Red on one hand, black on the other.</p></div>
+  </div>
+</section>
+
+<section class="close-up on-dark" data-sc-act="flow" id="closeup" aria-labelledby="look-h">
+  <h2 id="look-h">Look close and you find</h2>
+  <p class="list big">
+    <b><span>orange slices</span> <img src="img/bit-14.webp" width="340" height="189" alt="" loading="lazy"></b>
+    <b><span>a silver spiral</span> <img src="img/bit-24.webp" width="340" height="189" alt="" loading="lazy"></b>
+    <b><span>a little cat</span> <img src="img/bit-15.webp" width="340" height="189" alt="" loading="lazy"></b>
+    <b><span>pink plaid</span> <img src="img/bit-10.webp" width="340" height="189" alt="" loading="lazy"></b>
+    <b><span>a pearl star</span> <img src="img/bit-19.webp" width="340" height="189" alt="" loading="lazy"></b>
+    <b><span>clear flowers</span> <img src="img/bit-17.webp" width="340" height="189" alt="" loading="lazy"></b>
+    <b><span>red roses</span> <img src="img/bit-29.webp" width="340" height="189" alt="" loading="lazy"></b>
+  </p>
+</section>
+
+<section class="towel" data-sc-act="pin" data-sc-span="4.4" id="towel" aria-labelledby="towel-h">
+  <div class="towelstage" data-sc-stage>
+    <div class="txt">
+      <h2 id="towel-h">Four sets on a pink towel.</h2>
+      <div class="tags" aria-hidden="true">
+        <p data-sc-cue="0 0.27 0 0.25" data-sc-rise="0">Deep blue, pale in the middle</p>
+        <p data-sc-cue="0.22 0.53 0.2 0.18" data-sc-rise="0">Red and gold, hearts and crosses</p>
+        <p data-sc-cue="0.48 0.79 0.2 0.18" data-sc-rise="0">Purple, black and pink, with bows</p>
+        <p data-sc-cue="0.74 1 0.25 0" data-sc-rise="0">Pale and silvery, stars and gems</p>
+      </div>
+    </div>
+    <div class="stack">
+      <figure><picture><source media="(max-width:699px)" srcset="img/towel-22-s.webp"><img src="img/towel-22.webp" width="1080" height="1350" loading="lazy" alt="Square nails in deep blue that fades pale in the middle, on a pink towel"></picture></figure>
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.14 0.3"><picture><source media="(max-width:699px)" srcset="img/towel-25-s.webp"><img src="img/towel-25.webp" width="1080" height="1349" loading="lazy" alt="Long square nails in red and gold with small hearts and jeweled crosses, on a pink towel"></picture></figure>
+      <figure data-sc-reveal="left" data-sc-reveal-at="0.4 0.56"><picture><source media="(max-width:699px)" srcset="img/towel-20-s.webp"><img src="img/towel-20.webp" width="1080" height="1350" loading="lazy" alt="Almond nails in purple, black and pink with raised bows and black stars, on a pink towel"></picture></figure>
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.66 0.82"><picture><source media="(max-width:699px)" srcset="img/towel-18-s.webp"><img src="img/towel-18.webp" width="1080" height="1350" loading="lazy" alt="Pale nails with silver lines, small stars, gems and a pearl, on a pink towel"></picture></figure>
+    </div>
+  </div>
+</section>
+
+<section class="dm on-dark" data-sc-act="flow" id="dm" aria-labelledby="dm-h">
+  <div class="thread" id="thread">
+    <p class="bub big" style="--i:0">Nail Artist</p>
+    <p class="bub big" style="--i:1">Gel-X nails</p>
+    <p class="bub big" style="--i:2">Gainesville, home based</p>
+    <h2 class="bub" id="dm-h" style="--i:3">DM to book</h2>
+    <div class="reply" style="--i:5">
+      <a class="btn" href="https://ig.me/m/cherryfairynails">Message on Instagram</a>
+      <a class="plain" href="https://www.instagram.com/cherryfairynails/">See @cherryfairynails</a>
+    </div>
+  </div>
+  <footer>Preview made by Peachtree Sites from public Instagram posts. Not the official site of Cherry Fairy Nails.</footer>
+</section>
+</main>
+
+<a class="btn ride" id="ride" data-off href="https://ig.me/m/cherryfairynails"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 14C16 8 19 4 26 3" fill="none" stroke="#23583a" stroke-width="2.6" stroke-linecap="round"/><path id="ridefruit" d="M16 13.5C18 11.5 26 12 26 20.5C26 27 21 30 16 30S6 27 6 20.5C6 12 14 11.5 16 13.5Z" fill="#b80f2e"/></svg>Message on Instagram</a>
+
+<script src="scrollcraft.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, root=document.documentElement;
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var clamp=function(t){return t<0?0:t>1?1:t}, ease=function(t){t=clamp(t);return 1-Math.pow(1-t,3)}, smooth=function(t){t=clamp(t);return t*t*(3-2*t)};
+  var NS='http://www.w3.org/2000/svg';
+  root.classList.add(reduce?'still':'live');
+
+  // rim and highlight, same on every cherry
+  var GLOSS='<svg class="gloss" viewBox="0 0 100 100" aria-hidden="true"><path class="edge" d="M50 8.5C60 -2 99 -1 100 43C101 78 77 100 50 100C23 100 -1 78 0 43C1 -1 40 -2 50 8.5Z"/><path class="shine" d="M11 42C12 27 18 18 28 15"/><path class="shine" d="M12 52L12.4 54"/></svg>';
+  $$('.fruit').forEach(function(f){f.insertAdjacentHTML('beforeend',GLOSS)});
+
+  if(reduce){
+    ['pair','towel'].forEach(function(id){var e=document.getElementById(id);e.setAttribute('data-sc-act','flow');e.removeAttribute('data-sc-span')});
+    $$('#towel [data-sc-cue]').forEach(function(e){e.removeAttribute('data-sc-cue')});
+  }
+  ScrollCraft.mount(document.body);
+
+  /* ---------- one stem from the y of Fairy to the pair ---------- */
+  var grow=$('#grow'), svg=$('#stem'), figs=$$('.vine .cherry'), wings=$('.wings'), main, table=[], total=0, twigs=[], cur=0;
+  function leafPath(x,y,dir,s){ // a small pointed leaf growing from x,y
+    var a=dir*s;
+    return 'M'+x+' '+y+'C'+(x+a*.2)+' '+(y-s*.62)+' '+(x+a*.8)+' '+(y-s*.6)+' '+(x+a*1.25)+' '+(y-s*.22)+'C'+(x+a*.85)+' '+(y+s*.16)+' '+(x+a*.35)+' '+(y+s*.2)+' '+x+' '+y+'Z';
+  }
+  function add(d,w,cls){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);if(w)p.setAttribute('stroke-width',w);if(cls)p.setAttribute('class',cls);svg.appendChild(p);return p}
+  function build(){
+    var g=grow.getBoundingClientRect(), W=g.width, H=g.height, wide=W>=700;
+    var at=function(el){ // layout box inside #grow, free of transforms
+      var x=0,y=0,e=el;while(e&&e!==grow){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x:x,y:y,w:el.offsetWidth,h:el.offsetHeight}};
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='';
+    var t=$('#tail').getBoundingClientRect(), wb=wings.getBoundingClientRect(), hero=at($('#hero'));
+    var pts=[[t.left-g.left,t.top-g.top]], hh=at($('.hero h1')), vh2=at($('#vine-h')), narrow=!wide&&W<H;
+    if(narrow) pts.push([Math.min(W*.86,t.left-g.left+W*.17),hh.y+hh.h*.88]);
+    pts.push([W/2,wb.top-g.top+wb.height*.3],[W/2,wb.top-g.top+wb.height*.95]);
+    if(narrow) pts.push([W*.93,hero.h-Math.min(120,hero.h*.15)],[W*.93,vh2.y+vh2.h*.9]);
+    twigs=[];
+    var sw=wide?6:5;
+    figs.forEach(function(f){
+      var fr=at($('.fruit',f)), r=f.classList.contains('r'), dir=r?1:-1;
+      var sx=wide?W/2-dir*W*.03:(r?W*.085:W*.915), top=fr.y, by=top-(wide?70:52);
+      if(!wide) pts.push([sx,by-62]);
+      pts.push([sx,by],[sx,wide?top+fr.h*.5:top+f.offsetHeight-8]);
+      var dx=fr.x+fr.w/2, dy=top+fr.h*.09;
+      twigs.push({fig:f,by:by,h:fr.h,d:'M'+sx+' '+by+'C'+sx+' '+(by-62)+' '+dx+' '+(by-58)+' '+dx+' '+dy,leaf:leafPath(sx,by,-dir,wide?64:26)});
+    });
+    pts.push([W/2,H]);
+    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],m=(a[1]+b[1])/2;
+      if(i===1&&narrow){d+='C'+(a[0]+(b[0]-a[0])*.6).toFixed(1)+' '+(a[1]+2).toFixed(1)+' '+b[0].toFixed(1)+' '+(a[1]+8).toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1);continue}
+      d+='C'+a[0].toFixed(1)+' '+m.toFixed(1)+' '+b[0].toFixed(1)+' '+m.toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)}
+    twigs.forEach(function(w){w.p=add(w.d,sw-1);w.l=add(w.leaf,0,'leaf');w.len=w.p.getTotalLength();w.p.style.strokeDasharray=w.len});
+    main=add(d,sw); total=main.getTotalLength(); main.style.strokeDasharray=total+' '+total;
+    table=[];for(var k=0;k<=400;k++)table.push(main.getPointAtLength(total*k/400).y);
+  }
+  function lenAt(y){var lo=0,hi=400;while(lo<hi){var m=(lo+hi)>>1;if(table[m]<y)lo=m+1;else hi=m}
+    if(lo===0)return 0;var a=table[lo-1],b=table[lo];return total*(lo-1+clamp((y-a)/Math.max(b-a,.01)))/400}
+  function fruit(f,g,ripe,open){
+    f.style.setProperty('--g',g.toFixed(3));
+    f.style.setProperty('--b',smooth(ripe*2).toFixed(3));
+    f.style.setProperty('--c',smooth(ripe*2-1).toFixed(3));
+    var sk=$('.skin',f);sk.style.setProperty('--h',(-2+open*84).toFixed(2));sk.style.visibility=open>=1?'hidden':'visible';
+  }
+  function drawVine(){
+    var vh=innerHeight, gt=grow.getBoundingClientRect().top, tip=vh*.74-gt;
+    var goal=lenAt(tip); cur+=(goal-cur)*.16; if(Math.abs(goal-cur)<.5)cur=goal;
+    if(-gt>grow.offsetHeight+vh*.2)return;
+    main.style.strokeDashoffset=(total-cur).toFixed(1);
+    var y=cur<=0?0:main.getPointAtLength(cur).y;
+    twigs.forEach(function(w){
+      var t=(Math.min(y,tip)-w.by)/vh; // screens travelled since the stem passed this branch
+      if(cur>=total&&tip>y)t=(tip-w.by)/vh;
+      w.p.style.strokeDashoffset=(w.len*(1-smooth(t/.14))).toFixed(1);
+      w.p.style.opacity=t>0?1:0;
+      w.l.style.transformBox='fill-box';w.l.style.transformOrigin=w.fig.classList.contains('r')?'100% 80%':'0% 80%';
+      w.l.style.transform='scale('+ease(t/.16).toFixed(3)+')';
+      fruit($('.fruit',w.fig),t<.08?0:.1+.9*smooth((t-.08)/.2),(t-.17)/.17,ease((t-.33)/.19));
+      w.fig.style.setProperty('--cap',smooth((t-.42)/.08).toFixed(3));
+    });
+  }
+
+  /* ---------- the pair: two windows that grow into one photo ---------- */
+  var pair=$('#pair'), box=$('.pairbox'), img=$('#pairimg'), skins=$('.pairskins'), P=null;
+  function cherryPath(cx,cy,s){ // same outline as the clip path, size s, centred at cx,cy
+    var x=cx-s/2,y=cy-s/2,p=function(a,b){return (x+a*s).toFixed(1)+' '+(y+b*s).toFixed(1)+' '};
+    return 'M'+p(.5,.085)+'C'+p(.6,-.02)+p(.99,-.01)+p(1,.43)+'C'+p(1.01,.78)+p(.77,1)+p(.5,1)+'C'+p(.23,1)+p(-.01,.78)+p(0,.43)+'C'+p(.01,-.01)+p(.4,-.02)+p(.5,.085)+'Z';
+  }
+  if(!reduce) skins.innerHTML=[0,1].map(function(){return '<div class="fruit"><div class="body" style="background:none"><div class="skin"><i class="g"></i><i class="b"></i><i class="c"></i></div></div>'+GLOSS+'</div>'}).join('');
+  var sk=$$('.fruit',skins);
+  function buildPair(){
+    var w=box.offsetWidth,h=box.offsetHeight,s=w*.485,X=box.offsetLeft,Y=box.offsetTop,st=$('.pairstage').offsetWidth/2;
+    var c=[[w*.25,h*.735],[w*.75,h*.76]], jy=Math.max(Y+h*.1,40), jx=st;
+    P={w:w,h:h,s:s,c:c};
+    c.forEach(function(q,i){var f=sk[i];f.style.width=f.style.height=s+'px';f.style.left=(X+q[0]-s/2)+'px';f.style.top=(Y+q[1]-s/2)+'px';
+      var dx=X+q[0],dy=Y+q[1]-s*.41,e=$('#ps'+(i+1));e.setAttribute('d','M'+jx+' '+jy+'C'+(jx+(dx-jx)*.5)+' '+(jy+20)+' '+dx+' '+(jy+(dy-jy)*.4)+' '+dx+' '+dy);});
+    $('#ps0').setAttribute('d','M'+st+' -4L'+st+' '+jy);
+    $('#pl').setAttribute('d',leafPath(jx,jy,1,Math.min(84,w*.2)));
+    $$('.pairstem path:not(.leaf)').forEach(function(e){var l=e.getTotalLength();e._l=l;e.style.strokeDasharray=l});
+    var L=$('#pl');L.style.transformBox='fill-box';L.style.transformOrigin='0% 80%';
+  }
+  function drawPair(){
+    var vh=innerHeight,r=pair.getBoundingClientRect(); if(r.top>vh||r.bottom<0)return;
+    var into=clamp(1-r.top/vh), p=clamp(-r.top/(r.height-vh)); // into: stage sliding up, p: held
+    var set=function(id,t){var e=$(id);e.style.strokeDashoffset=(e._l*(1-clamp(t))).toFixed(1);e.style.opacity=t>0?1:0};
+    set('#ps0',(into-.3)/.25);set('#ps1',(into-.5)/.25);set('#ps2',(into-.55)/.25);
+    $('#pl').style.transform='scale('+ease((into-.5)/.3).toFixed(3)+')';
+    var open=[ease((p-.1)/.17),ease((p-.17)/.17)], g=smooth((p-.46)/.36);
+    sk.forEach(function(f,i){fruit(f,into<.66?0:.1+.9*smooth((into-.66-i*.05)/.27),(into-.86)/.14*.5+p/.12*.5,open[i])});
+    var k=1+g*g*4.6;
+    box.style.visibility=into>.9?'visible':'hidden';
+    img.style.clipPath=g>=1?'none':"path('"+cherryPath(P.c[0][0],P.c[0][1],(P.s-2)*k)+cherryPath(P.c[1][0],P.c[1][1],(P.s-2)*k)+"')";
+    skins.style.opacity=(1-clamp(g/.12)).toFixed(3);
+    $('.pairstem').style.opacity=(1-clamp((g-.05)/.3)).toFixed(3);
+    var a=smooth((p-.4)/.08);
+    $('#pt1').style.opacity=1-a;$('#pt2').style.opacity=smooth((p-.47)/.1);
+  }
+
+  /* ---------- small ones ---------- */
+  var chips=$$('.list img'), words=$$('.list span'), ride=$('#ride'), heroEl=$('#hero'), dm=$('#dm'), rf=$('#ridefruit');
+  function mix(a,b,t){return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  function drawSmall(){
+    var vh=innerHeight,y=scrollY,hb=heroEl.offsetHeight;
+    if(!reduce){
+      if(y<hb)wings.style.setProperty('--fold',(12+58*smooth(y/(hb*.75))).toFixed(1)+'deg');
+      var cr=$('#closeup').getBoundingClientRect();
+      if(cr.top<vh&&cr.bottom>0)chips.forEach(function(c,i){var t=ease((vh*.93-c.getBoundingClientRect().top)/(vh*.26));
+        c.style.setProperty('--x',(50-50*t).toFixed(1)+'%');words[i].style.setProperty('--o',(.3+.7*t).toFixed(2))});
+    }
+    var t=clamp(y/(document.body.scrollHeight-vh)*1.25);
+    rf.setAttribute('fill',t<.5?mix([143,174,76],[245,141,146],t*2):mix([245,141,146],[184,15,46],t*2-1));
+    ride.toggleAttribute('data-off',y<hb*.72||dm.getBoundingClientRect().top<vh*.95);
+  }
+  if(!reduce) new IntersectionObserver(function(e,o){if(e[0].isIntersecting){e[0].target.classList.add('on');o.disconnect()}},{threshold:.25}).observe($('#thread'));
+
+  function layout(){build();if(!reduce)buildPair()}
+  layout();
+  if(reduce){twigs.forEach(function(w){w.p.style.strokeDasharray='none'});main.style.strokeDasharray='none';
+    var on=function(){drawSmall()};addEventListener('scroll',on,{passive:true});on();
+    addEventListener('resize',function(){build();main.style.strokeDasharray='none';twigs.forEach(function(w){w.p.style.strokeDasharray='none'})});
+    if(document.fonts)document.fonts.ready.then(function(){build();main.style.strokeDasharray='none';twigs.forEach(function(w){w.p.style.strokeDasharray='none'})});
+    return}
+  var last='';
+  (function loop(){
+    var k=scrollY+'|'+innerHeight+'|'+innerWidth+'|'+cur.toFixed(1);
+    if(k!==last){last=k;drawVine();drawPair();drawSmall()}
+    requestAnimationFrame(loop)})();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();last=''},120)});
+  if(document.fonts)document.fonts.ready.then(function(){layout();last=''});
+  addEventListener('load',function(){layout();last=''});
+})();
+</script>
+</body>
+</html>
