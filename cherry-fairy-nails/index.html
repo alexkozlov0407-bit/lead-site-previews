@@ -166,10 +166,11 @@ footer{max-width:62rem;width:100%;margin:3rem auto 0;font-size:1rem;line-height:
 .still .stack{width:100%;height:auto;max-height:none;aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem;padding:1rem var(--gut)}
 .still .stack figure{position:static;aspect-ratio:4/5}
 .still .tags{display:none}
+html:not(.live):not(.still) #pair1{display:none}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the nails</a>
+<a class="skip" href="#vine">Skip to the nails</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -190,7 +191,7 @@ footer{max-width:62rem;width:100%;margin:3rem auto 0;font-size:1rem;line-height:
 
   <section class="hero" data-sc-act="flow" id="hero">
     <h1><span>Cherry </span><span>Fair<span class="y">y<i id="tail"></i></span> </span><span>Nails</span></h1>
-    <div class="wings" role="img" aria-label="Four close photos of finished nail sets, cut to the shape of two fairy wings: pink and silver sets above, pink and green sets below.">
+    <div class="wings" role="img" aria-label="Four close crops from photos of two nail sets, cut to the shape of two fairy wings: a pink and silver set above, a pink and green set below.">
       <div class="wing l"><svg viewBox="0 0 300 345">
         <g clip-path="url(#cll)"><image href="img/wing-ll.webp" x="62" y="190" width="238" height="163" preserveAspectRatio="xMidYMid slice"/></g><use class="rim" href="#low"/>
         <g clip-path="url(#cul)"><image href="img/wing-ul.webp" x="0" y="-22" width="300" height="256" preserveAspectRatio="xMidYMid slice"/><use class="sheen" href="#up"/></g><use class="rim" href="#up"/>
@@ -221,7 +222,7 @@ footer{max-width:62rem;width:100%;margin:3rem auto 0;font-size:1rem;line-height:
     <svg class="pairstem" aria-hidden="true"><path id="ps0" stroke-width="5"/><path id="ps1" stroke-width="4"/><path id="ps2" stroke-width="4"/><path id="pl" class="leaf"/></svg>
     <div class="pairbox"><img id="pairimg" src="img/pair-30.webp" width="960" height="1036" loading="lazy" alt="Two hands on a patterned cloth. One hand has red and white nails with a bow, stars and a small white bunny. The other has black and white nails with bows and a heart."></div>
     <div class="pairskins" aria-hidden="true"></div>
-    <div class="say"><p class="big" id="pt1">Then a pair.</p><p class="big" id="pt2">Red on one hand, black on the other.</p></div>
+    <div class="say"><p id="pair1" class="big" id="pt1">Then a pair.</p><p class="big" id="pt2">Red on one hand, black on the other.</p></div>
   </div>
 </section>
 
@@ -243,10 +244,10 @@ footer{max-width:62rem;width:100%;margin:3rem auto 0;font-size:1rem;line-height:
     <div class="txt">
       <h2 id="towel-h">Four sets on a pink towel.</h2>
       <div class="tags" aria-hidden="true">
-        <p data-sc-cue="0 0.27 0 0.25" data-sc-rise="0">Deep blue, pale in the middle</p>
-        <p data-sc-cue="0.22 0.53 0.2 0.18" data-sc-rise="0">Red and gold, hearts and crosses</p>
-        <p data-sc-cue="0.48 0.79 0.2 0.18" data-sc-rise="0">Purple, black and pink, with bows</p>
-        <p data-sc-cue="0.74 1 0.25 0" data-sc-rise="0">Pale and silvery, stars and gems</p>
+        <p data-sc-cue="0 0.245 0 0.2" data-sc-rise="0">Deep blue, pale in the middle</p>
+        <p data-sc-cue="0.25 0.5 0.2 0.2" data-sc-rise="0">Red and gold, hearts and crosses</p>
+        <p data-sc-cue="0.505 0.755 0.2 0.2" data-sc-rise="0">Purple, black and pink, with bows</p>
+        <p data-sc-cue="0.76 1 0.2 0" data-sc-rise="0">Pale and silvery, stars and gems</p>
       </div>
     </div>
     <div class="stack">
@@ -282,6 +283,7 @@ footer{max-width:62rem;width:100%;margin:3rem auto 0;font-size:1rem;line-height:
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
   var clamp=function(t){return t<0?0:t>1?1:t}, ease=function(t){t=clamp(t);return 1-Math.pow(1-t,3)}, smooth=function(t){t=clamp(t);return t*t*(3-2*t)};
   var NS='http://www.w3.org/2000/svg';
+  if(!window.ScrollCraft)return;
   root.classList.add(reduce?'still':'live');
 
   // rim and highlight, same on every cherry

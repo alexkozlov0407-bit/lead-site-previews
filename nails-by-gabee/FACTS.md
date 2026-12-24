@@ -31,9 +31,9 @@ Every fact on the page comes from the bio or from a post line. Nothing else was 
 
 These are descriptions, not quotes. Gabee has not said them.
 
-- Photo 26: Golden flower, Pink red and cream, Two round shells, Shiny amber, Brown drips, and the short line under each. Colours and shapes only. The sweets are not named, because no caption names them.
+- Photo 26: Golden flower, Pink red and cream, Two round buns, Shiny amber, Brown drips, and the short line under each. Colours and shapes only. The sweets are not named, because no caption names them.
 - "Little pictures, then the nails", "All of it, on two hands", "More from the picture pile", "Four more sets, posted with small pictures laid around the nails", "2026, set after set", "Seven posts, in the order they went up".
-- The words Gel-x, Acrylic and Press ons are filled with colour from photos 17, 15 and 28 as decoration. The page does not say which method was used on any set.
+- The words Gel-x, Acrylic and Press ons are filled with close crops of the nails in photos 17, 15 and 28 as decoration. The page does not say which method was used on any set.
 - Alt text on every photo describes colour, shape and what can be seen.
 
 ## Photos used

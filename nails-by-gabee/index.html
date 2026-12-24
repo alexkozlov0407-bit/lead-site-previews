@@ -24,6 +24,8 @@ body{font-size:1.08rem;line-height:1.45}
 h1,h2,.big{font-family:var(--sc-font-display);font-weight:400;line-height:.95;letter-spacing:-.01em}
 h2{font-size:clamp(2.5rem,1.6rem + 4vw,5.2rem);text-wrap:balance}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:0}
+.btn:focus-visible,.msg:focus-visible,.tile:focus-visible,.skip:focus-visible{outline-offset:-7px}
+.said a{display:inline-block;padding-block:.75rem}
 .skip{position:absolute;left:1rem;top:-6rem;z-index:99;background:var(--ox);color:var(--butter);padding:.9rem 1.2rem}
 .skip:focus{top:1rem}
 .g-ox{background:var(--ox);color:var(--cream)}
@@ -79,7 +81,7 @@ section{color:var(--ox)}
 .offer li{font-family:var(--sc-font-display);line-height:1.02;white-space:nowrap;padding:.05em .06em .12em 0;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:var(--bs) auto;background-position:50% calc(var(--sc-p,.5)*100%);width:max-content;max-width:100%}
 .offer li:nth-child(1){font-size:min(29.5vw,19rem);--bs:125%;background-image:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.34)),url(img/t-blue.webp)}
 .offer li:nth-child(2){font-size:min(23vw,14.8rem);--bs:115%;background-image:linear-gradient(rgb(255 226 140/.2),rgb(255 226 140/.2)),url(img/t-gold.webp)}
-.offer li:nth-child(3){font-size:min(17.4vw,11.2rem);--bs:130%;background-image:url(img/t-sunset.webp)}
+.offer li:nth-child(3){font-size:min(16.4vw,11.2rem);--bs:130%;background-image:url(img/t-sunset.webp)}
 .offer p{margin-top:2.2rem;max-width:32ch;font-size:1.2rem}
 
 /* 3. more boards, stacked */
@@ -175,7 +177,7 @@ figcaption{padding:.7rem .1rem .8rem;font-size:1rem;font-weight:550;line-height:
       <div class="cap"><h2>Little pictures, then the nails</h2></div>
       <div class="cap"><p class="big">Golden flower</p><p>On the sky blue nail.</p></div>
       <div class="cap"><p class="big">Pink, red and cream</p><p>On the hot pink nail.</p></div>
-      <div class="cap"><p class="big">Two round shells</p><p>One pink, one brown, on yellow.</p></div>
+      <div class="cap"><p class="big">Two round buns</p><p>One pink, one brown, on yellow.</p></div>
       <div class="cap"><p class="big">Shiny amber</p><p>On the dark brown nail.</p></div>
       <div class="cap"><p class="big">Brown drips</p><p>Down the cream nail.</p></div>
       <div class="cap"><p class="big">All of it, on two hands</p><p>Posted January 15, 2026. <a href="https://www.instagram.com/nailsbygabee/p/DTiVI8NgMro/">See the post</a></p></div>
@@ -261,7 +263,7 @@ figcaption{padding:.7rem .1rem .8rem;font-size:1rem;font-weight:550;line-height:
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bare = !window.ScrollCraft, reduce = bare || matchMedia('(prefers-reduced-motion: reduce)').matches;
   var board = $('board'), year = $('year'), cam = $('cam'), win = $('win'), hero = $('hero'), room = $('room');
   var stage = board.querySelector('[data-sc-stage]');
   var caps = [].slice.call(document.querySelectorAll('.cap'));
@@ -338,6 +340,7 @@ figcaption{padding:.7rem .1rem .8rem;font-size:1rem;font-weight:550;line-height:
     });
   }
 
+  if (bare) { document.head.insertAdjacentHTML('beforeend', document.querySelector('noscript').textContent); return; }
   ScrollCraft.mount(document.body);
 
   /* ---- board geometry ---- */
@@ -424,7 +427,7 @@ figcaption{padding:.7rem .1rem .8rem;font-size:1rem;font-weight:550;line-height:
       s.draw.forEach(function (d) { d.style.opacity = u > .38 ? out : 0; });
     });
     caps.forEach(function (c, j) {
-      var a = j === 0 ? CAPW[0] : FROM + (j - 1) * EACH + EACH * .2, b = j === 0 ? CAPW[1] - .05 : j === caps.length - 1 ? 2 : FROM + j * EACH + EACH * .12;
+      var a = j === 0 ? CAPW[0] : FROM + (j - 1) * EACH + EACH * .2, b = j === 0 ? FROM + EACH * .12 : j === caps.length - 1 ? 2 : FROM + j * EACH + EACH * .12;
       var o = clamp((p - a) / .022) * clamp((b - p) / .022);
       c.style.opacity = o.toFixed(3); c.style.visibility = o > .01 ? 'visible' : 'hidden';
       c.style.transform = 'translateY(' + ((1 - clamp((p - a) / .022)) * 16).toFixed(1) + 'px)';
